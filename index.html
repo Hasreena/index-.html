@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year NNAAZZIIAA!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #d0f0fd, #a0e0fc);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+            text-align: center;
+            color: #333;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-top: 50px;
+            color: #ff6600;
+            text-shadow: 0 0 10px #ffa366, 0 0 20px #ffb366;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ff6600, 0 0 20px #ffa366; }
+            to { text-shadow: 0 0 20px #ff6600, 0 0 40px #ffb366; }
+        }
+
+        p {
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        .cat {
+            position: absolute;
+            font-size: 30px;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        .bouncing-cats {
+            display: inline-block;
+            font-size: 60px;
+            margin-top: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .message-box {
+            margin-top: 30px;
+            font-size: 22px;
+            color: #444;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🐱🎉 Happy New Year, NNAAZZIIAA! 🎉🐱</h1>
+    <p>From Hasreena❤️</p>
+
+    <div class="bouncing-cats">🐱🐈🐱</div>
+
+    <div class="message-box">
+        <p>May this New Year bring you endless joy, laughter, and happiness!</p>
+        <p>May all your dreams come true and every day be filled with love and fun.</p>
+        <p>Stay playful, stay happy, and keep spreading smiles wherever you go! 🐾</p>
+        <p>Here's to a purr-fect year ahead, full of surprises and delightful moments. 😺</p>
+    </div>
+
+    <script>
+        const cats = ["🐱", "🐈", "😺", "😸"];
+
+        function createCat() {
+            const cat = document.createElement('div');
+            cat.classList.add('cat');
+            cat.innerText = cats[Math.floor(Math.random() * cats.length)];
+            cat.style.left = Math.random() * window.innerWidth + 'px';
+            cat.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            cat.style.animationDuration = (Math.random() * 5 + 3) + 's';
+            cat.style.opacity = Math.random() * 0.8 + 0.3;
+            document.body.appendChild(cat);
+
+            // Remove cat after animation
+            setTimeout(() => cat.remove(), (parseFloat(cat.style.animationDuration) * 1000));
+        }
+
+        // Create falling cats automatically
+        for(let i = 0; i < 50; i++) {
+            setTimeout(createCat, i * 200);
+        }
+
+        // Add extra cats on click
+        document.body.addEventListener('click', () => {
+            for(let i = 0; i < 5; i++) {
+                createCat();
+            }
+        });
+    </script>
+
+</body>
+</html>
